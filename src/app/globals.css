@@ -1,0 +1,298 @@
+@import "tailwindcss";
+
+/* 폰트 및 글로벌 색상 시스템 변수 정의 */
+:root {
+  --bg-main: radial-gradient(125% 125% at 50% 10%, #0d1222 30%, #05070e 100%);
+  --bg-sidebar: rgba(8, 11, 22, 0.65);
+  
+  /* 글래스모피즘 스타일 토큰 */
+  --glass-bg: rgba(15, 23, 42, 0.45);
+  --glass-bg-hover: rgba(23, 37, 68, 0.55);
+  --glass-bg-active: rgba(30, 48, 88, 0.7);
+  --glass-border: rgba(255, 255, 255, 0.08);
+  --glass-border-focus: rgba(139, 92, 246, 0.4);
+  --glass-blur: blur(16px);
+  --glass-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+  
+  /* 텍스트 컬러 */
+  --text-primary: #f8fafc;
+  --text-secondary: #cbd5e1;
+  --text-muted: #64748b;
+  
+  /* 브랜드 악센트 */
+  --accent-purple: #a78bfa;
+  --accent-blue: #60a5fa;
+  --accent-purple-glow: rgba(167, 139, 250, 0.15);
+  
+  /* 5단계 위험 등급 테마 변수 */
+  /* Level 5: 매우 위험 (형사) */
+  --level-5-bg: rgba(239, 68, 68, 0.12);
+  --level-5-border: rgba(239, 68, 68, 0.35);
+  --level-5-text: #f87171;
+  --level-5-glow: 0 0 16px rgba(239, 68, 68, 0.25);
+
+  /* Level 4: 위험 (민사) */
+  --level-4-bg: rgba(249, 115, 22, 0.12);
+  --level-4-border: rgba(249, 115, 22, 0.35);
+  --level-4-text: #fb923c;
+  --level-4-glow: 0 0 16px rgba(249, 115, 22, 0.25);
+
+  /* Level 3: 주의 (분쟁) */
+  --level-3-bg: rgba(234, 179, 8, 0.12);
+  --level-3-border: rgba(234, 179, 8, 0.35);
+  --level-3-text: #facc15;
+  --level-3-glow: 0 0 16px rgba(234, 179, 8, 0.25);
+
+  /* Level 2: 참고 (검토) */
+  --level-2-bg: rgba(59, 130, 246, 0.12);
+  --level-2-border: rgba(59, 130, 246, 0.35);
+  --level-2-text: #60a5fa;
+  --level-2-glow: 0 0 16px rgba(59, 130, 246, 0.25);
+
+  /* Level 1: 안전 (일상) */
+  --level-1-bg: rgba(16, 185, 129, 0.12);
+  --level-1-border: rgba(16, 185, 129, 0.35);
+  --level-1-text: #34d399;
+  --level-1-glow: 0 0 16px rgba(16, 185, 129, 0.25);
+}
+
+/* 기본 레이아웃 재설정 */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background: var(--bg-main);
+  background-attachment: fixed;
+  color: var(--text-primary);
+  font-family: var(--font-geist-sans), system-ui, -apple-system, sans-serif;
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+/* 스크롤바 디자인 커스텀 */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: rgba(255, 255, 255, 0.01);
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.2);
+}
+
+/* 글래스모피즘 기본 스타일 */
+.glass-panel {
+  background: var(--glass-bg);
+  backdrop-filter: var(--glass-blur);
+  -webkit-backdrop-filter: var(--glass-blur);
+  border: 1px solid var(--glass-border);
+  box-shadow: var(--glass-shadow);
+  border-radius: 16px;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.glass-panel-hover:hover {
+  background: var(--glass-bg-hover);
+  border-color: rgba(255, 255, 255, 0.12);
+  transform: translateY(-2px);
+  box-shadow: 0 12px 40px 0 rgba(0, 0, 0, 0.5);
+}
+
+/* 입력 필드 글래스모피즘 */
+.glass-input {
+  background: rgba(15, 23, 42, 0.6);
+  border: 1px solid var(--glass-border);
+  border-radius: 10px;
+  color: var(--text-primary);
+  padding: 12px 16px;
+  font-size: 0.95rem;
+  outline: none;
+  transition: all 0.25s ease;
+}
+.glass-input:focus {
+  border-color: var(--glass-border-focus);
+  box-shadow: 0 0 12px var(--accent-purple-glow);
+  background: rgba(15, 23, 42, 0.8);
+}
+.glass-input::placeholder {
+  color: var(--text-muted);
+}
+
+/* 세련된 버튼 스타일 */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 12px 24px;
+  border-radius: 10px;
+  font-size: 0.95rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+  border: 1px solid transparent;
+}
+
+.btn-primary {
+  background: linear-gradient(135deg, #8b5cf6 0%, #3b82f6 100%);
+  color: #ffffff;
+  box-shadow: 0 4px 14px rgba(139, 92, 246, 0.3);
+}
+.btn-primary:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 6px 20px rgba(139, 92, 246, 0.5);
+  background: linear-gradient(135deg, #9c71fd 0%, #4f8ff7 100%);
+}
+.btn-primary:active {
+  transform: translateY(1px);
+}
+
+.btn-secondary {
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid var(--glass-border);
+  color: var(--text-secondary);
+}
+.btn-secondary:hover {
+  background: rgba(255, 255, 255, 0.1);
+  color: var(--text-primary);
+  border-color: rgba(255, 255, 255, 0.2);
+}
+
+.btn-danger {
+  background: rgba(239, 68, 68, 0.15);
+  border: 1px solid rgba(239, 68, 68, 0.3);
+  color: #f87171;
+}
+.btn-danger:hover {
+  background: rgba(239, 68, 68, 0.25);
+  border-color: rgba(239, 68, 68, 0.5);
+  color: #ff8787;
+}
+
+/* 5개 위험 등급 뱃지 스타일 */
+.badge-level {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  border-radius: 9999px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+
+.badge-level-5 {
+  background: var(--level-5-bg);
+  border: 1px solid var(--level-5-border);
+  color: var(--level-5-text);
+  box-shadow: var(--level-5-glow);
+}
+.badge-level-4 {
+  background: var(--level-4-bg);
+  border: 1px solid var(--level-4-border);
+  color: var(--level-4-text);
+  box-shadow: var(--level-4-glow);
+}
+.badge-level-3 {
+  background: var(--level-3-bg);
+  border: 1px solid var(--level-3-border);
+  color: var(--level-3-text);
+  box-shadow: var(--level-3-glow);
+}
+.badge-level-2 {
+  background: var(--level-2-bg);
+  border: 1px solid var(--level-2-border);
+  color: var(--level-2-text);
+  box-shadow: var(--level-2-glow);
+}
+.badge-level-1 {
+  background: var(--level-1-bg);
+  border: 1px solid var(--level-1-border);
+  color: var(--level-1-text);
+  box-shadow: var(--level-1-glow);
+}
+
+/* 실시간 로딩 스켈레톤 애니메이션 */
+.skeleton {
+  background: linear-gradient(
+    90deg,
+    rgba(255, 255, 255, 0.03) 25%,
+    rgba(255, 255, 255, 0.08) 50%,
+    rgba(255, 255, 255, 0.03) 75%
+  );
+  background-size: 200% 100%;
+  animation: loading-shimmer 1.5s infinite;
+  border-radius: 4px;
+}
+
+@keyframes loading-shimmer {
+  0% {
+    background-position: 200% 0;
+  }
+  100% {
+    background-position: -200% 0;
+  }
+}
+
+/* 대화형 타임라인 및 메시지 벌룬 효과 */
+.timeline-card {
+  padding: 16px;
+  border-radius: 12px;
+  margin-bottom: 12px;
+  transition: all 0.25s ease;
+  cursor: pointer;
+  position: relative;
+  overflow: hidden;
+}
+
+.timeline-card::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 4px;
+  background: transparent;
+  transition: all 0.25s ease;
+}
+
+.timeline-card.level-5::before { background: var(--level-5-text); }
+.timeline-card.level-4::before { background: var(--level-4-text); }
+.timeline-card.level-3::before { background: var(--level-3-text); }
+.timeline-card.level-2::before { background: var(--level-2-text); }
+.timeline-card.level-1::before { background: var(--level-1-text); }
+
+.timeline-card:hover {
+  background: rgba(255, 255, 255, 0.03);
+  transform: translateX(4px);
+}
+
+.timeline-card.selected {
+  background: rgba(255, 255, 255, 0.05);
+  border-color: rgba(255, 255, 255, 0.15);
+}
+
+/* 웨이브 오디오 플레이어 시각화 애니메이션 */
+.pulse-glow {
+  animation: pulse-border 2s infinite;
+}
+
+@keyframes pulse-border {
+  0% {
+    box-shadow: 0 0 0 0 rgba(139, 92, 246, 0.4);
+  }
+  70% {
+    box-shadow: 0 0 0 10px rgba(139, 92, 246, 0);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(139, 92, 246, 0);
+  }
+}
